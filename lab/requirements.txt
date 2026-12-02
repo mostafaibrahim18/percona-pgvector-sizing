@@ -1,0 +1,7 @@
+psycopg[binary]>=3.2
+pgvector>=0.4
+numpy>=2.1
+pyarrow>=21
+huggingface_hub>=0.30
+pandas>=2.2
+matplotlib>=3.9

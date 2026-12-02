@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Downloaded dataset cache
+data/
+.cache/
+
+# Scratch output (keep committed results in results/)
+*.log
+tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Private working notes (client, fee, internal context): never publish
+PROJECT-LOG.md
+
+# Article screenshots (kept locally, not published)
+docs/*.png
+docs/screenshots/

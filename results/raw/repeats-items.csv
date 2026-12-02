@@ -1,0 +1,7 @@
+finished_at,table,rows,pod_limit,maintenance_work_mem,workers,run,outcome,build_seconds,peak_unreclaimable_mib,peak_devshm_mib,parallel_possible
+2026-12-01T16:51:25+00:00,items,200000,2Gi,1536MB,2,1,in_memory,75.6,1853,1535,True
+2026-12-01T16:52:27+00:00,items,200000,2Gi,1536MB,4,1,in_memory,57.0,1858,1535,True
+2026-12-01T16:54:00+00:00,items,200000,2Gi,1536MB,2,2,in_memory,88.8,1852,1535,True
+2026-12-01T16:56:10+00:00,items,200000,2Gi,1536MB,4,2,in_memory,125.3,1855,1535,True
+2026-12-01T16:58:05+00:00,items,200000,2Gi,1536MB,2,3,in_memory,109.7,1852,1535,True
+2026-12-01T16:59:52+00:00,items,200000,2Gi,1536MB,4,3,in_memory,102.3,1856,1535,True

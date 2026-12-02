@@ -1,0 +1,28 @@
+# PerconaPGCluster settings that held up in the lab (Operator 3.1.0, PostgreSQL 18.6, pgvector 0.8.6).
+# Measured: 200,000 x 1536-dim vectors, parallel HNSW build in memory in 57 to 125 s on the test machine
+# (8 runs, 2 or 4 workers; no measurable difference between them), peak unreclaimable memory
+# 1,849 to 1,858 MiB under a 2 GiB limit.
+#
+# Rule the lab confirmed (11 of 11 parallel builds):
+#   limits.memory >= shared_buffers + maintenance_work_mem + ~100 MiB
+# A parallel build reserves the full maintenance_work_mem in /dev/shm when it starts,
+# and that memory counts against the database container's limit.
+#
+# To be fast, maintenance_work_mem must also hold the whole graph
+# (~6.6 KB per 1536-dim vector with m=16: ~1.3 GB for 200k, ~3.3 GB for 500k).
+# Merge these fields into your own cr.yaml.
+spec:
+  instances:
+    - name: instance1
+      resources:
+        requests:
+          memory: 2Gi
+        limits:
+          memory: 2Gi        # 256 + 1536 + ~100 MiB fits; 2GB of build memory did not
+  patroni:
+    dynamicConfiguration:
+      postgresql:
+        parameters:
+          shared_buffers: 256MB
+          maintenance_work_mem: 1536MB
+          max_parallel_maintenance_workers: 2   # 2 and 4 performed the same here; memory is identical

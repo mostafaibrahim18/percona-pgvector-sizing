@@ -1,0 +1,8 @@
+# Single-node Kind cluster for the pgvector HNSW sizing lab.
+# One node keeps the memory picture simple: the only limit that matters
+# is the database container's limit inside this node.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: pgvector-lab
+nodes:
+  - role: control-plane

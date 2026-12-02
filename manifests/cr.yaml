@@ -1,0 +1,48 @@
+# PerconaPGCluster for the lab: one PostgreSQL 18 instance with pgvector.
+# Trimmed from the Operator's deploy/cr.yaml (v3.1.0) to what the lab needs.
+apiVersion: pgv2.percona.com/v2
+kind: PerconaPGCluster
+metadata:
+  name: cluster1
+spec:
+  crVersion: 3.1.0
+  image: docker.io/percona/percona-distribution-postgresql:18.6.1-1
+  imagePullPolicy: IfNotPresent
+  postgresVersion: 18
+
+  # pgvector ships in the image; this switch turns it on.
+  extensions:
+    pgvector:
+      enabled: true
+
+  instances:
+    - name: instance1
+      replicas: 1
+      # The ceiling the HNSW build has to fit under.
+      # scripts/set-pod-limit.sh changes limits.memory per grid cell.
+      resources:
+        requests:
+          memory: 1Gi
+        limits:
+          memory: 4Gi
+      dataVolumeClaimSpec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 20Gi
+
+  # Cluster-wide PostgreSQL settings. Kept fixed during the grid so that
+  # only build memory, workers and the pod limit change.
+  patroni:
+    dynamicConfiguration:
+      postgresql:
+        parameters:
+          shared_buffers: 256MB
+          max_worker_processes: 8
+          max_parallel_workers: 8
+          max_parallel_maintenance_workers: 4
+
+  # No backups in a throwaway lab: fewer pods, less memory.
+  backups:
+    enabled: false
