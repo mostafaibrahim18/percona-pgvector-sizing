@@ -180,9 +180,9 @@ Settings that held up: [results/cr-snippet-2Gi.yaml](results/cr-snippet-2Gi.yaml
   but build times from 57 s to 125 s. The means were 91 s (2 workers) and 95 s (4 workers): no
   measurable difference between the two worker counts on this machine. Trust the memory numbers;
   compare build times only when the gap is large (spilled vs in memory, or "too slow").
-- **To be fast, `maintenance_work_mem` has to hold the whole graph:** about 6.6 KB per 1536-dim
+- **To be fast, `maintenance_work_mem` has to hold the whole graph:** about 6.8 KB per 1536-dim
   vector with m=16 (pgvector reported the spill after 38,709 tuples at 256MB), so about 1.3 GB for
-  200k and 3.3 GB for 500k.
+  200k and 3.2 GB for 500k.
 
 ## Gotchas found along the way
 

@@ -9,7 +9,16 @@
 # and that memory counts against the database container's limit.
 #
 # To be fast, maintenance_work_mem must also hold the whole graph
-# (~6.6 KB per 1536-dim vector with m=16: ~1.3 GB for 200k, ~3.3 GB for 500k).
+# (~6.8 KB per 1536-dim vector with m=16: ~1.3 GB for 200k, ~3.2 GB for 500k).
+#
+# maintenance_work_mem is NOT set here on purpose. Set it in the build session instead:
+#   SET maintenance_work_mem = '1536MB';
+#   CREATE INDEX items_embedding_hnsw ON items USING hnsw (embedding vector_cosine_ops);
+# Autovacuum falls back to maintenance_work_mem, so a cluster-wide 1.5 GB would let every
+# autovacuum worker use up to that much inside the same pod.
+#
+# These numbers assume the build has the pod to itself. On a busy primary, leave a few
+# hundred MB more for client connections and other maintenance.
 # Merge these fields into your own cr.yaml.
 spec:
   instances:
@@ -18,11 +27,10 @@ spec:
         requests:
           memory: 2Gi
         limits:
-          memory: 2Gi        # 256 + 1536 + ~100 MiB fits; 2GB of build memory did not
+          memory: 2Gi        # fits 256 + 1536 + ~100 MiB
   patroni:
     dynamicConfiguration:
       postgresql:
         parameters:
           shared_buffers: 256MB
-          maintenance_work_mem: 1536MB
           max_parallel_maintenance_workers: 2   # 2 and 4 performed the same here; memory is identical
