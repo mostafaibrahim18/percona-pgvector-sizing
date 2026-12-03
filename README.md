@@ -60,8 +60,6 @@ Break it and the database container is OOMKilled within a few seconds (1.6 to 3.
 
 ## Run it
 
-![The five stages of the lab: set up, load, run the grid, record, analyze](assets/lab-workflow.png)
-
 Clone the repo first:
 
 ```bash
