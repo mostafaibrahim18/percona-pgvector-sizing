@@ -31,8 +31,9 @@ memory limit.
 
 pgvector sizes the shared segment at `maintenance_work_mem`, and PostgreSQL reserves the whole
 segment when the build starts. So the build is charged the full `maintenance_work_mem` at once,
-before it inserts a single vector. The lab tested this rule on 11 parallel builds (9 on 200,000
-vectors, 2 on 500,000), and it predicted every one:
+before it inserts a single vector. The lab tested this rule on 13 parallel builds (11 on 200,000
+vectors, 2 on 500,000), including two placed 42 MiB under and 88 MiB over the line, and it
+predicted every one:
 
 ```
 pod memory limit >= shared_buffers + maintenance_work_mem + ~100 MiB
@@ -161,6 +162,7 @@ applies; the serial branch only happens on small tables.
 | 1Gi | 512MB: survived, but still running after 20 min | 1GB: OOMKilled in 1.6 s |
 | 1536Mi | 1GB: survived, but still running after 20 min | 1536MB: OOMKilled in 1.6 s |
 | 2Gi | 1536MB: in memory, 102 s (256MB: spilled, 193 s) | 2GB: OOMKilled in 1.6 s |
+| 2Gi, near the line | 1650MB: in memory, 121 s, 42 MiB under the rule | 1780MB: OOMKilled in 1.7 s, 88 MiB over |
 | 2Gi, 2 workers | 1536MB: in memory, 71 s (3 repeats: 76 to 110 s) | |
 | 3Gi | 2GB: in memory, 106 s | |
 | 2Gi, serial (0 workers) | 1536MB: in memory, 164 s | |
@@ -188,8 +190,8 @@ Full tables: [results/sizing-table-items_200k.md](results/sizing-table-items_200
 - **To be fast, `maintenance_work_mem` has to hold the whole graph.** That's about 6.8 KB per
   1536-dim vector at `m = 16` (pgvector reported the spill after 38,708 tuples at 256MB), so about
   1.3 GB for 200k vectors and 3.2 GB for 500k.
-- **The rule's headroom is generous.** The measured peak puts the real overhead at about 60 MiB,
-  which the rule rounds up to 100 MiB.
+- **The rule's headroom is measured, not guessed.** Peaks put the real overhead at about 60 to 65 MiB
+  (1,854 MiB at 1536MB, 1,971 MiB at 1650MB), which the rule rounds up to 100 MiB.
 
 ## Settings that held up
 
@@ -271,8 +273,8 @@ build is in `results/raw/samples/`. After every OOMKill, `kubectl get pod` and t
 - Build times come from one modest machine; compare them to each other, not to a server.
 - No replicas, so nothing about a failover during a build.
 - Default HNSW parameters only; a larger `m` means a bigger graph per vector.
-- The tested settings sat about 150 MiB under the line or 350 MiB over it, so the boundary itself
-  wasn't probed more finely.
+- The boundary was probed at one limit (2Gi), 42 MiB under and 88 MiB over the line; other limits
+  were tested further from it.
 - No recall measurements.
 
 ## Repository layout

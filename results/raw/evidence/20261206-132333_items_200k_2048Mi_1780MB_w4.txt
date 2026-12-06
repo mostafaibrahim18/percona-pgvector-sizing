@@ -1,0 +1,12 @@
+$ kubectl -n postgres-operator get pod cluster1-instance1-vltd-0
+NAME                        READY   STATUS    RESTARTS     AGE
+cluster1-instance1-vltd-0   1/2     Running   1 (3s ago)   2m28s
+
+$ kubectl -n postgres-operator describe pod cluster1-instance1-vltd-0 | grep -A6 "Last State"
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Sun, 06 Dec 2026 13:21:10 +0200
+      Finished:     Sun, 06 Dec 2026 13:23:30 +0200
+    Ready:          False
+    Restart Count:  1

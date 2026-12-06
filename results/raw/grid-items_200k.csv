@@ -10,3 +10,5 @@ finished_at,rows,pod_limit,pod_limit_mib,maintenance_work_mem,workers,outcome,bu
 2026-12-01T16:03:33+00:00,200000,1Gi,1024,512MB,4,too_slow,1200.4,78038,853,1023,787,510,66,84,hnsw graph no longer fits into maintenance_work_mem after 78038 tuples,canceling statement due to statement timeout,0,,1013
 2026-12-01T16:03:47+00:00,200000,1Gi,1024,1GB,4,oomkilled,1.6,,314,326,278,1,36,326,,consuming input failed: SSL error: unexpected eof while reading,1,OOMKilled,2
 2026-12-01T16:17:01+00:00,200000,2Gi,2048,1536MB,2,in_memory,71.2,,1849,2047,1810,1534,39,89,,,0,,62
+2026-12-06T11:23:26+00:00,200000,2Gi,2048,1650MB,4,in_memory,120.7,,1971,2047,1925,1649,46,86,,,0,,85
+2026-12-06T11:23:40+00:00,200000,2Gi,2048,1780MB,4,oomkilled,1.7,,314,968,277,2,36,968,,consuming input failed: SSL error: unexpected eof while reading,1,OOMKilled,4

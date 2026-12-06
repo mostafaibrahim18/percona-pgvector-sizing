@@ -60,7 +60,7 @@ def main() -> None:
     hits = int((df.survived == df.predicted).sum())
 
     top = max(df.limit.max(), df.budget.max()) * 1.12
-    fig, ax = plt.subplots(figsize=(8.6, 5.4))
+    fig, ax = plt.subplots(figsize=(9.8, 5.6))
     ax.fill_between([0, top], [0, top], [top, top], color=KILLED, alpha=0.06, lw=0)
     ax.fill_between([0, top], [0, 0], [0, top], color=OK, alpha=0.06, lw=0)
     ax.plot([0, top], [0, top], color=TEXT_2, lw=1.2, ls=(0, (5, 3)))
@@ -122,11 +122,11 @@ def main() -> None:
     ax.spines["left"].set_color(AXIS); ax.spines["bottom"].set_color(AXIS)
     ax.set_title(f"The rule against every parallel build: {hits} of {len(df)} on the predicted side",
                  loc="left", color=TEXT, fontsize=11)
-    fig.tight_layout()
+    fig.subplots_adjust(left=0.09, right=0.74, top=0.92, bottom=0.11)
 
     out = RESULTS_DIR / "charts" / "rule-check.png"
     out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out, bbox_inches="tight")
+    fig.savefig(out, bbox_inches="tight", bbox_extra_artists=[leg1, leg2], pad_inches=0.2)
     print(f"{hits} of {len(df)} parallel builds on the predicted side")
     print(f"Chart written to {out}")
 
