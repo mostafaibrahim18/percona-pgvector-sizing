@@ -2,7 +2,7 @@
 
 A reproducible lab that finds where a pgvector HNSW index build breaks inside a PostgreSQL pod
 managed by the [Percona Operator for PostgreSQL](https://docs.percona.com/percona-operator-for-postgresql/3.1.0/),
-and which settings survive. It runs on a local [Kind](https://kind.sigs.k8s.io/) cluster on one
+and which settings survive. It runs on a local [Kind](https://github.com/kubernetes-sigs/kind) cluster on one
 machine, with no cloud account and no API keys.
 
 ![Lab architecture: scripts and lab code on your machine drive a kind cluster where the Percona Operator manages the primary pod. Inside the container memory limit are the postgres processes, shared_buffers and /dev/shm, which holds the parallel HNSW build segment.](assets/architecture.png)
